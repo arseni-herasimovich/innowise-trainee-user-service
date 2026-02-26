@@ -11,15 +11,13 @@ services:
       - backend-net
       - user-service-net
     environment:
-      - SPRING_PROFILES_ACTIVE=docker
       - SPRING_SECONDARY_PROFILE=dev
-      - APP_LOGGING_LEVEL=debug
       - DB_HOST=user-service-db
-      - DB_USER=${DB_USER}
+      - DB_USERNAME=${DB_USERNAME}
       - DB_PASSWORD=${DB_PASSWORD}
       - DB_NAME=${DB_NAME}
       - REDIS_HOST=user-service-redis
-      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://discovery-service:8761/eureka/
+      - EUREKA_URL=http://discovery-service:8761/eureka/
 
   user-service-db:
     image: postgres:15
@@ -29,7 +27,7 @@ services:
       - user-service-net
     environment:
       POSTGRES_DB: ${DB_NAME}
-      POSTGRES_USER: ${DB_USER}
+      POSTGRES_USER: ${DB_USERNAME}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
 
   user-service-redis:
